@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>เกมบิงโก 2 โหมด — สุ่มคำถาม &amp; โหมดผู้เล่น</title>
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE6;
+      --border: #E2DDD4;
+      --border-strong: #C9C2B6;
+      --ink: #18181B;
+      --muted: #63625E;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --mark: #E11D48;
+      --mark-soft: #FFE4E6;
+      --success: #15803D;
+      --success-soft: #DCFCE7;
+      --gold: #F59E0B;
+      --gold-soft: #FEF3C7;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(24, 24, 27, 0.08), 0 1px 3px rgba(24, 24, 27, 0.05);
+      --shadow-sm: 0 2px 6px rgba(24, 24, 27, 0.06);
+      --font: "Noto Sans Thai", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-success:hover:not(:disabled) { background: #166534; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-alt); }
+
+    .btn-danger {
+      background: var(--mark-soft);
+      color: #9F1239;
+      border-color: #FECDD3;
+    }
+    .btn-danger:hover:not(:disabled) { background: #FECDD3; }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .pill-primary {
+      background: var(--primary-soft);
+      color: #1E40AF;
+      border-color: #BFDBFE;
+    }
+
+    .pill-success {
+      background: var(--success-soft);
+      color: #14532D;
+      border-color: #86EFAC;
+    }
+
+    .pill-gold {
+      background: var(--gold-soft);
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+
+    /* Home View */
+    .home-wrap {
+      max-width: 820px;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .home-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .home-hero h2 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+
+    .home-hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .mode-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* Game Layout */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .game-grid {
+        grid-template-columns: minmax(0, 520px) 1fr;
+      }
+    }
+
+    /* 5x5 Bingo Board */
+    .board-container {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      position: relative;
+    }
+
+    .bingo-cell {
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 4px;
+      user-select: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+      overflow: hidden;
+    }
+
+    .bingo-cell.clickable {
+      cursor: pointer;
+    }
+
+    .bingo-cell.clickable:hover {
+      border-color: var(--primary);
+    }
+
+    .bingo-cell.clickable:active {
+      transform: scale(0.97);
+    }
+
+    .bingo-cell .cell-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bingo-cell .cell-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      word-break: break-word;
+      line-height: 1.2;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 480px) {
+      .bingo-grid { gap: 5px; }
+      .bingo-cell .cell-num { font-size: 1.1rem; }
+      .bingo-cell .cell-name { font-size: 0.72rem; }
+    }
+
+    /* Circled / Marked State */
+    .bingo-cell.is-marked {
+      background: var(--mark-soft);
+      border-color: var(--mark);
+      color: #881337;
+    }
+
+    .bingo-cell.is-marked::after {
+      content: "";
+      position: absolute;
+      inset: 10%;
+      border-radius: 50%;
+      border: 3px solid var(--mark);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bingo-cell.is-bingo-cell {
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    /* Player Mode Input inside cell */
+    .cell-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 2px;
+      outline: none;
+      border-radius: 6px;
+    }
+
+    .cell-input:focus {
+      background: var(--primary-soft);
+    }
+
+    .bingo-cell.is-editing {
+      border-style: dashed;
+      border-color: var(--border-strong);
+      background: #FAFAF9;
+    }
+
+    .bingo-cell.is-editing.has-text {
+      border-style: solid;
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    /* SVG Bingo Line Overlay */
+    .bingo-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Question Draw Box */
+    .draw-display {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawn-number-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drawn-question-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .drawn-history {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .num-chip {
+      min-width: 34px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .num-chip.on-board {
+      background: var(--mark-soft);
+      border-color: #FDA4AF;
+      color: #9F1239;
+    }
+
+    .banner-win {
+      background: var(--success-soft);
+      border: 2px solid var(--success);
+      color: #14532D;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-weight: 800;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(24, 24, 27, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">B</div>
+        <div>
+          <h1 class="brand-title">เกมบิงโก 2 โหมด</h1>
+          <span class="brand-sub" id="headerSub">เลือกโหมดที่ต้องการเล่น</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-sm hidden" id="backHomeBtn">
+        ← กลับหน้าแรก
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- หน้าแรก (เลือก 2 โหมด) -->
+    <section id="homeView" class="home-wrap">
+      <div class="card home-hero">
+        <h2>เลือกโหมดการเล่น</h2>
+        <p>เล่นได้ทั้งโหมดสุ่มคำถามอัตโนมัติ หรือโหมดผู้เล่นที่กรอกชื่อลงตาราง 5×5 เอง</p>
+      </div>
+
+      <div class="mode-grid">
+        <div class="card mode-card">
+          <div>
+            <div class="mode-icon" style="background:var(--primary-soft); color:var(--primary);">🎲</div>
+            <h3 style="margin:0 0 8px; font-size:1.25rem;">1. โหมดสุ่มคำถาม</h3>
+            <p style="margin:0; color:var(--muted); font-size:0.95rem;">
+              กระดาน 5×5 สุ่มตัวเลข 1–50 กดสุ่มเพื่อออกเลขและโจทย์ วงให้อัตโนมัติเมื่อตรงกับกระดาน บิงโก 5 ช่องถือว่าจบเกม (สลับคู่เลข–โจทย์ใหม่ทุกรอบไม่ให้ซ้ำรอบก่อน)
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="enterQuestionModeBtn" style="width:100%;">
+            เข้าสู่โหมดสุ่มคำถาม
+          </button>
+        </div>
+
+        <div class="card mode-card">
+          <div>
+            <div class="mode-icon" style="background:var(--success-soft); color:var(--success);">✍️</div>
+            <h3 style="margin:0 0 8px; font-size:1.25rem;">2. โหมดผู้เล่น</h3>
+            <p style="margin:0; color:var(--muted); font-size:0.95rem;">
+              กระดานว่าง 5×5 ให้ผู้เล่นกรอกชื่อเองทั้ง 25 ช่อง กด "พร้อมเล่น" เพื่อล็อกชื่อและวงช่อง เล่นบิงโกได้หลายรอบพร้อมขีดเส้นบอก และเริ่มใหม่แบบลบทุกช่องหรือสลับช่องได้
+            </p>
+          </div>
+          <button type="button" class="btn btn-success" id="enterPlayerModeBtn" style="width:100%;">
+            เข้าสู่โหมดผู้เล่น
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- โหมด 1: โหมดสุ่มคำถาม -->
+    <section id="questionModeView" class="game-grid hidden">
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0;">กระดานบิงโก 5×5 (1–50)</h3>
+          <span class="pill pill-primary" id="qMarkedBadge">วงแล้ว 0 / 25 ช่อง</span>
+        </div>
+
+        <div class="board-container">
+          <div class="bingo-grid" id="qBoardGrid"></div>
+          <svg class="bingo-svg-overlay" id="qBingoSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span class="pill" id="qRoundPill">รอบที่ 1</span>
+          <span class="pill" id="qRemainPill">เหลือ 50 หมายเลข</span>
+        </div>
+
+        <div id="qWinBanner" class="banner-win hidden">
+          🎉 บิงโก! ครบ 5 ช่องแล้ว (จบเกม)
+        </div>
+
+        <div class="draw-display">
+          <div class="drawn-number-badge" id="qDrawnNum">?</div>
+          <div class="drawn-question-text" id="qDrawnText">กดปุ่ม "สุ่มตัวเลข &amp; โจทย์" เพื่อเริ่ม</div>
+          <div id="qMatchHint" style="font-size:0.875rem; color:var(--muted);"></div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="qDrawBtn" style="width:100%; font-size:1.05rem;">
+          🎲 สุ่มตัวเลข &amp; โจทย์
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="qNewGameBtn" style="width:100%;">
+          ↺ เริ่มเกมใหม่ (สลับคู่เลข–โจทย์ไม่ซ้ำรอบเดิม)
+        </button>
+
+        <div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--muted); margin-bottom:6px;">
+            ตัวเลขที่ออกแล้ว (<span id="qDrawnCount">0</span>/50)
+          </div>
+          <div class="drawn-history" id="qHistoryList">
+            <span style="font-size:0.85rem; color:var(--muted);">ยังไม่มีตัวเลขที่ออก</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- โหมด 2: โหมดผู้เล่น -->
+    <section id="playerModeView" class="game-grid hidden">
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0;">กระดานผู้เล่น 5×5</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="pill" id="pStatusPill">กำลังกรอกชื่อ (0/25)</span>
+            <span class="pill pill-gold hidden" id="pBingoCountPill">บิงโก 0 เส้น</span>
+          </div>
+        </div>
+
+        <div class="board-container">
+          <div class="bingo-grid" id="pBoardGrid"></div>
+          <svg class="bingo-svg-overlay" id="pBingoSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <h3 style="margin:0;">ควบคุมเกม (โหมดผู้เล่น)</h3>
+
+        <div id="pEditingControls" style="display:flex; flex-direction:column; gap:10px;">
+          <p style="margin:0; font-size:0.9rem; color:var(--muted);">
+            กรอกชื่อลงในตารางให้ครบทั้ง 25 ช่อง แล้วกด <strong>พร้อมเล่น</strong> เพื่อล็อกชื่อและเริ่มวง
+          </p>
+          <button type="button" class="btn btn-success" id="pReadyBtn" disabled style="width:100%;">
+            ✓ พร้อมเล่น (ล็อกชื่อในตาราง)
+          </button>
+        </div>
+
+        <div id="pPlayingControls" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <p style="margin:0; font-size:0.9rem; color:var(--muted);">
+            แตะช่องเพื่อ <strong>วง</strong> ชื่อ (แตะซ้ำเพื่อยกเลิกการวง) ระบบจะขีดเส้นเมื่อบิงโก และเล่นต่อได้หลายรอบ
+          </p>
+          <div id="pBingoBanner" class="banner-win hidden">
+            🎉 บิงโก! (<span id="pBingoLinesText">1</span> เส้น) — เล่นต่อได้เลย!
+          </div>
+          <button type="button" class="btn btn-secondary" id="pNotReadyBtn" style="width:100%;">
+            ✏️ ยังไม่พร้อมเล่น (ปลดล็อกเพื่อแก้ไขชื่อ)
+          </button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;" />
+
+        <button type="button" class="btn btn-primary" id="pRestartBtn" style="width:100%;">
+          ↺ เริ่มใหม่ (ลบทุกช่อง / สลับช่อง)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal ตัวเลือกเริ่มใหม่ในโหมดผู้เล่น -->
+  <div class="modal-backdrop" id="pRestartModal" role="dialog" aria-modal="true" aria-labelledby="pRestartTitle">
+    <div class="modal-panel">
+      <h3 id="pRestartTitle" style="margin:0;">เลือกรูปแบบการเริ่มใหม่</h3>
+      <p style="margin:0; color:var(--muted); font-size:0.95rem;">
+        ต้องการล้างชื่อทั้งหมดให้เป็นช่องว่าง หรือสลับตำแหน่งชื่อที่มีอยู่ในตารางแบบสุ่ม?
+      </p>
+      <button type="button" class="btn btn-danger" id="pClearAllBtn" style="width:100%;">
+        🗑️ ลบทุกช่อง (กลับไปเป็นตารางว่าง)
+      </button>
+      <button type="button" class="btn btn-primary" id="pShuffleBtn" style="width:100%;">
+        🔀 สลับช่อง (สุ่มสลับชื่อในตาราง)
+      </button>
+      <button type="button" class="btn btn-secondary" id="pCancelRestartBtn" style="width:100%;">
+        ยกเลิก
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // คลังโจทย์คำถาม 50 ข้อ (QUESTIONS) — เพิ่มหรือแก้ไขโจทย์ได้โดยตรงที่นี่
+      // ใช้คู่กับตัวเลข 1–50 ในโหมดสุ่มคำถาม (ระบบจะสลับคู่ไม่ให้ซ้ำรอบก่อนหน้าเสมอ)
+      // =========================================================================
+      const QUESTIONS = [
+        'ชื่อคนที่มีชื่อเสียง / คนดัง',
+        'ชื่อคนที่กินแซ่บ',
+        'ชื่อคนที่มีพลังวิเศษ',
+        'ชื่อคนที่เลี้ยงสัตว์อยู่ที่บ้าน',
+        'ชื่อคนที่ผมที่ไม่ใช่สีดำ',
+        'ชื่อคนที่เคยไปอวกาศ',
+        'ชื่อคนที่ไม่มีแฟน',
+        'ชื่อคนที่ใส่แว่นตา',
+        'ชื่อคนที่อยู่หนังแนวสยองขวัญ',
+        'ชื่อคนที่เคยฆ่าคน',
+        'ชื่อคนที่ทำอาหารเก่ง',
+        'ชื่อคนที่ชอบเล่นกีฬาเป็นประจำ',
+        'ชื่อคนที่มีพี่น้องมากกว่า 2 คน',
+        'ชื่อคนที่เก่งศิลปะการต่อสู้',
+        'ชื่อคนที่เป็นนักร้อง',
+        'ชื่อคนที่เป็นคนเจ้าชู้',
+        'ชื่อคนที่ชอบกินเด็ก',
+        'ชื่อคนที่ฉลาดมากๆ',
+        'ชื่อคนที่ชอบกินของหวาน',
+        'ชื่อคนที่พูดได้มากกว่า 2 ภาษา',
+        'ชื่อคนที่ว่ายน้ำไม่ได้',
+        'ชื่อคนที่เคยหลงทางตอนเดินทาง',
+        'ชื่อคนที่ไม่ใช่คนไทย',
+        'ชื่อคนที่อยู่ในหนังสือ',
+        'ชื่อคนที่เคยมีดราม่า',
+        'ชื่อคนที่เคยไปโหนกระแส',
+        'ชื่อคนที่โง่',
+        'ชื่อตัวร้ายที่กลับตัวกลับใจเป็นคนดี',
+        'ชื่อฮีโร่ที่ใส่หน้ากาก',
+        'ชื่อคนที่มีเวทย์มนต์',
+        'ชื่อฮีโร่ที่ไม่มีพลังวิเศษ',
+        'ชื่อศิลปินแร็ปเปอร์',
+        'ชื่อนักธุรกิจ',
+        'ชื่อคนที่เคยเดินทางโดยการใช้เรือ',
+        'ชื่อคนที่เคยปรุงยา',
+        'ชื่อคนที่เคยได้รับรางวัลหรือถ้วยรางวัล',
+        'ชื่อคนในหนังหรือ TV ที่มีตัวตนจริงในประวัติศาสตร์',
+        'ชื่อนักแสดงตลก',
+        'ชื่อคนที่เป็น Youtuber',
+        'ชื่อที่ฟังดูแล้วรู้สึกรวย',
+        'ชื่อคนที่เป็นนักสืบ',
+        'ชื่อคนที่เป็นตำรวจ',
+        'ชื่อคนที่เป็นนักแข่งรถ',
+        'ชื่อคนที่เป็นนักสู้',
+        'ชื่อคนที่เป็นโจรสลัด',
+        'ชื่อคนที่เกิดต่างโลก',
+        'ชื่อคนที่เป็นนักร้องลูกทุ๊ง',
+        'ชื่อตัวละครใน 3 ก๊ก',
+        'ชื่อตัวละครในนิทาน',
+        'ชื่อคนที่อายุแก่',
+        'ชื่อผี',
+        'ชื่อเด็ก',
+        'ชื่อสัตว์ที่พูดได้',
+        'ชื่อคนที่ขี้โกหก',
+        'ชื่อตัวละครหรือบุคคลที่เสียชีวิตแล้ว',
+        'ชื่อตัวละครที่ไปเกิดใหม่ในต่างโลก',
+        'ชื่อตัวละครในเกม',
+        'ชื่อตัวละครตัวร้าย',
+        'ชื่อคนที่เป็นสายลับ',
+        'ชื่อคนที่ชีวิตอาภัพ',
+        'ชื่อคนที่รวย',
+        'ชื่อคนที่เป็นเจ้าหญิง',
+        'ชื่อคนที่มาจากนอกโลก',
+        'ชื่อคนที่มีเพลงเกินร้อยล้านวิว',
+        'ชื่อคนที่เป็นนักฆ่า',
+        'ชื่อคนที่เป็นหุ่นยนต์',
+        'ชื่อคนในวรรณคดีไทย',
+        'ชื่อคนที่เป็นหมอ',
+        'ชื่อคนที่สัมผัสพิเศษ',
+        'ชื่อนักวาด',
+        'ชื่อคนที่ลูก',
+        'ชื่อคนที่น่ารักสุดๆ',
+        'ชื่อคนที่บางคนในวงไม่รู้จัก',
+        'ชื่อคนที่มีอำนาจ',
+        'ชื่อคนจากวรรณกรรมต่างประเทศ',
+        'ชื่อคนที่เป็นอัศวิน',
+        'ชื่อนักแสดงที่เคยรับบทเป็นฮีโร่',
+        'ชื่อคนที่มีอาจารย์',
+        'ชื่อคนที่อ่อนเอ',
+        'ชื่อคนที่มีคู่หู',
+        'ชื่อคนที่ติ๊งต๊อง',
+        // เพิ่มหรือแก้ไขโจทย์ได้โดยตรงที่นี่ (แนะนำอย่างน้อย 50 ข้อสำหรับเลข 1-50)
+      ];
+
+      const LAST_PAIRING_KEY = 'thai_bingo_last_pairing_v1';
+
+      // เส้นบิงโก 12 เส้นมาตรฐานสำหรับตาราง 5x5 (index 0..24)
+      const BINGO_LINES = [
+        // แนวนอน 5 แถว
+        [0, 1, 2, 3, 4],
+        [5, 6, 7, 8, 9],
+        [10, 11, 12, 13, 14],
+        [15, 16, 17, 18, 19],
+        [20, 21, 22, 23, 24],
+        // แนวตั้ง 5 คอลัมน์
+        [0, 5, 10, 15, 20],
+        [1, 6, 11, 16, 21],
+        [2, 7, 12, 17, 22],
+        [3, 8, 13, 18, 23],
+        [4, 9, 14, 19, 24],
+        // แนวทแยง 2 เส้น
+        [0, 6, 12, 18, 24],
+        [4, 8, 12, 16, 20]
+      ];
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function getCompletedLines(markedArr) {
+        return BINGO_LINES.filter((line) => line.every((idx) => markedArr[idx]));
+      }
+
+      function renderBingoSvgLines(svgEl, lines, color = '#F59E0B') {
+        svgEl.innerHTML = '';
+        lines.forEach((line) => {
+          const first = line[0];
+          const last = line[line.length - 1];
+          const r1 = Math.floor(first / 5);
+          const c1 = first % 5;
+          const r2 = Math.floor(last / 5);
+          const c2 = last % 5;
+
+          const x1 = c1 * 20 + 10;
+          const y1 = r1 * 20 + 10;
+          const x2 = c2 * 20 + 10;
+          const y2 = r2 * 20 + 10;
+
+          const lineEl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          lineEl.setAttribute('x1', String(x1));
+          lineEl.setAttribute('y1', String(y1));
+          lineEl.setAttribute('x2', String(x2));
+          lineEl.setAttribute('y2', String(y2));
+          lineEl.setAttribute('stroke', color);
+          lineEl.setAttribute('stroke-width', '2.6');
+          lineEl.setAttribute('stroke-linecap', 'round');
+          lineEl.setAttribute('stroke-opacity', '0.88');
+          svgEl.appendChild(lineEl);
+        });
+      }
+
+      // Navigation
+      const homeView = document.getElementById('homeView');
+      const questionModeView = document.getElementById('questionModeView');
+      const playerModeView = document.getElementById('playerModeView');
+      const backHomeBtn = document.getElementById('backHomeBtn');
+      const headerSub = document.getElementById('headerSub');
+
+      function showView(viewName) {
+        homeView.classList.add('hidden');
+        questionModeView.classList.add('hidden');
+        playerModeView.classList.add('hidden');
+
+        if (viewName === 'home') {
+          homeView.classList.remove('hidden');
+          backHomeBtn.classList.add('hidden');
+          headerSub.textContent = 'เลือกโหมดที่ต้องการเล่น';
+        } else if (viewName === 'question') {
+          questionModeView.classList.remove('hidden');
+          backHomeBtn.classList.remove('hidden');
+          headerSub.textContent = 'โหมด 1: โหมดสุ่มคำถาม (1–50)';
+        } else if (viewName === 'player') {
+          playerModeView.classList.remove('hidden');
+          backHomeBtn.classList.remove('hidden');
+          headerSub.textContent = 'โหมด 2: โหมดผู้เล่น (กรอกชื่อเอง)';
+        }
+      }
+
+      backHomeBtn.addEventListener('click', () => showView('home'));
+
+      // =========================================================================
+      // โหมด 1: โหมดสุ่มคำถาม
+      // =========================================================================
+      const qBoardGrid = document.getElementById('qBoardGrid');
+      const qBingoSvg = document.getElementById('qBingoSvg');
+      const qMarkedBadge = document.getElementById('qMarkedBadge');
+      const qRoundPill = document.getElementById('qRoundPill');
+      const qRemainPill = document.getElementById('qRemainPill');
+      const qWinBanner = document.getElementById('qWinBanner');
+      const qDrawnNum = document.getElementById('qDrawnNum');
+      const qDrawnText = document.getElementById('qDrawnText');
+      const qMatchHint = document.getElementById('qMatchHint');
+      const qDrawBtn = document.getElementById('qDrawBtn');
+      const qNewGameBtn = document.getElementById('qNewGameBtn');
+      const qDrawnCount = document.getElementById('qDrawnCount');
+      const qHistoryList = document.getElementById('qHistoryList');
+
+      let qState = {
+        round: 1,
+        boardNumbers: [], // 25 numbers
+        marked: Array(25).fill(false),
+        drawPool: [],     // remaining 1..50
+        drawnList: [],    // drawn numbers
+        pairing: {},      // { [num]: questionIndex }
+        lastPairing: null,
+        gameOver: false,
+        winningLines: []
+      };
+
+      function loadLastPairing() {
+        try {
+          const raw = localStorage.getItem(LAST_PAIRING_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return null;
+      }
+
+      function saveLastPairing(pairing) {
+        try {
+          localStorage.setItem(LAST_PAIRING_KEY, JSON.stringify(pairing));
+        } catch (_) {}
+      }
+
+      // สร้างคู่ เลข (1..50) -> โจทย์ โดยบังคับไม่ให้เลขใดได้โจทย์ซ้ำกับรอบก่อนหน้า
+      function buildNonRepeatingPairing(prevPairing) {
+        const count = Math.max(50, QUESTIONS.length);
+        const indices = shuffle(Array.from({ length: count }, (_, i) => i % QUESTIONS.length));
+        const assigned = indices.slice(0, 50);
+
+        if (prevPairing && QUESTIONS.length > 1) {
+          for (let n = 1; n <= 50; n++) {
+            const idx = n - 1;
+            const prevQ = prevPairing[String(n)];
+            if (prevQ !== undefined && assigned[idx] === prevQ) {
+              // หาตำแหน่งอื่นที่ไม่ชนกันทั้งสองฝั่งมาสลับ
+              for (let k = 0; k < 50; k++) {
+                const otherNum = k + 1;
+                const otherPrevQ = prevPairing[String(otherNum)];
+                if (k !== idx && assigned[k] !== prevQ && assigned[idx] !== otherPrevQ) {
+                  [assigned[idx], assigned[k]] = [assigned[k], assigned[idx]];
+                  break;
+                }
+              }
+            }
+          }
+        }
+
+        const map = {};
+        for (let n = 1; n <= 50; n++) {
+          map[String(n)] = assigned[n - 1];
+        }
+        return map;
+      }
+
+      function startQuestionGame(incrementRound = false) {
+        if (incrementRound) qState.round += 1;
+        const prev = qState.lastPairing || loadLastPairing();
+        const newPairing = buildNonRepeatingPairing(prev);
+        qState.lastPairing = newPairing;
+        saveLastPairing(newPairing);
+
+        const all50 = Array.from({ length: 50 }, (_, i) => i + 1);
+        qState.boardNumbers = shuffle(all50).slice(0, 25);
+        qState.marked = Array(25).fill(false);
+        qState.drawPool = shuffle(all50);
+        qState.drawnList = [];
+        qState.pairing = newPairing;
+        qState.gameOver = false;
+        qState.winningLines = [];
+
+        qDrawnNum.textContent = '?';
+        qDrawnText.textContent = 'กดปุ่ม "สุ่มตัวเลข & โจทย์" เพื่อเริ่ม';
+        qMatchHint.textContent = '';
+        renderQuestionMode();
+      }
+
+      function drawNextQuestion() {
+        if (qState.gameOver || qState.drawPool.length === 0) return;
+
+        const num = qState.drawPool.pop();
+        qState.drawnList.unshift(num);
+
+        const qIdx = qState.pairing[String(num)];
+        const qText = QUESTIONS[qIdx] || `โจทย์หมายเลข ${num}`;
+
+        qDrawnNum.textContent = String(num);
+        qDrawnText.textContent = qText;
+
+        const boardIdx = qState.boardNumbers.indexOf(num);
+        if (boardIdx !== -1) {
+          qState.marked[boardIdx] = true;
+          qMatchHint.textContent = `✓ เลข ${num} ตรงกับกระดาน! วงให้อัตโนมัติแล้ว`;
+          qMatchHint.style.color = 'var(--success)';
+        } else {
+          qMatchHint.textContent = `เลข ${num} ไม่อยู่บนกระดานของคุณ`;
+          qMatchHint.style.color = 'var(--muted)';
+        }
+
+        const lines = getCompletedLines(qState.marked);
+        if (lines.length > 0) {
+          qState.winningLines = lines;
+          qState.gameOver = true;
+        }
+
+        renderQuestionMode();
+      }
+
+      function renderQuestionMode() {
+        qRoundPill.textContent = `รอบที่ ${qState.round}`;
+        qRemainPill.textContent = `เหลือ ${qState.drawPool.length} หมายเลข`;
+        const markedCount = qState.marked.filter(Boolean).length;
+        qMarkedBadge.textContent = `วงแล้ว ${markedCount} / 25 ช่อง`;
+
+        qWinBanner.classList.toggle('hidden', !qState.gameOver);
+        qDrawBtn.disabled = qState.gameOver || qState.drawPool.length === 0;
+
+        const winCellSet = new Set(qState.winningLines.flat());
+        qBoardGrid.innerHTML = qState.boardNumbers.map((num, idx) => {
+          const isMarked = qState.marked[idx];
+          const isWinCell = winCellSet.has(idx);
+          return `
+            <div class="bingo-cell ${isMarked ? 'is-marked' : ''} ${isWinCell ? 'is-bingo-cell' : ''}">
+              <span class="cell-num">${num}</span>
+            </div>
+          `;
+        }).join('');
+
+        renderBingoSvgLines(qBingoSvg, qState.winningLines, '#15803D');
+
+        qDrawnCount.textContent = String(qState.drawnList.length);
+        if (qState.drawnList.length === 0) {
+          qHistoryList.innerHTML = '<span style="font-size:0.85rem; color:var(--muted);">ยังไม่มีตัวเลขที่ออก</span>';
+        } else {
+          qHistoryList.innerHTML = qState.drawnList.map((n) => {
+            const onBoard = qState.boardNumbers.includes(n);
+            return `<span class="num-chip ${onBoard ? 'on-board' : ''}">${n}</span>`;
+          }).join('');
+        }
+      }
+
+      qDrawBtn.addEventListener('click', drawNextQuestion);
+      qNewGameBtn.addEventListener('click', () => startQuestionGame(true));
+
+      document.getElementById('enterQuestionModeBtn').addEventListener('click', () => {
+        if (qState.boardNumbers.length === 0) {
+          startQuestionGame(false);
+        }
+        showView('question');
+      });
+
+      // =========================================================================
+      // โหมด 2: โหมดผู้เล่น
+      // =========================================================================
+      const pBoardGrid = document.getElementById('pBoardGrid');
+      const pBingoSvg = document.getElementById('pBingoSvg');
+      const pStatusPill = document.getElementById('pStatusPill');
+      const pBingoCountPill = document.getElementById('pBingoCountPill');
+      const pEditingControls = document.getElementById('pEditingControls');
+      const pPlayingControls = document.getElementById('pPlayingControls');
+      const pReadyBtn = document.getElementById('pReadyBtn');
+      const pNotReadyBtn = document.getElementById('pNotReadyBtn');
+      const pBingoBanner = document.getElementById('pBingoBanner');
+      const pBingoLinesText = document.getElementById('pBingoLinesText');
+      const pRestartBtn = document.getElementById('pRestartBtn');
+
+      const pRestartModal = document.getElementById('pRestartModal');
+      const pClearAllBtn = document.getElementById('pClearAllBtn');
+      const pShuffleBtn = document.getElementById('pShuffleBtn');
+      const pCancelRestartBtn = document.getElementById('pCancelRestartBtn');
+
+      let pState = {
+        names: Array(25).fill(''),
+        marked: Array(25).fill(false),
+        isReady: false,
+        bingoLines: []
+      };
+
+      function updatePlayerReadyStatus() {
+        const filledCount = pState.names.filter((n) => n.trim().length > 0).length;
+        if (!pState.isReady) {
+          pStatusPill.textContent = `กำลังกรอกชื่อ (${filledCount}/25)`;
+          pStatusPill.className = 'pill';
+          pReadyBtn.disabled = filledCount < 25;
+        } else {
+          pStatusPill.textContent = 'พร้อมเล่น (ล็อกชื่อแล้ว)';
+          pStatusPill.className = 'pill pill-success';
+        }
+      }
+
+      function renderPlayerMode() {
+        updatePlayerReadyStatus();
+
+        pEditingControls.classList.toggle('hidden', pState.isReady);
+        pPlayingControls.classList.toggle('hidden', !pState.isReady);
+
+        pState.bingoLines = pState.isReady ? getCompletedLines(pState.marked) : [];
+        const lineCount = pState.bingoLines.length;
+
+        if (pState.isReady && lineCount > 0) {
+          pBingoCountPill.classList.remove('hidden');
+          pBingoCountPill.textContent = `บิงโก ${lineCount} เส้น`;
+          pBingoBanner.classList.remove('hidden');
+          pBingoLinesText.textContent = String(lineCount);
+        } else {
+          pBingoCountPill.classList.add('hidden');
+          pBingoBanner.classList.add('hidden');
+        }
+
+        const winCellSet = new Set(pState.bingoLines.flat());
+        pBoardGrid.innerHTML = '';
+
+        for (let i = 0; i < 25; i++) {
+          const cell = document.createElement('div');
+          const val = pState.names[i];
+
+          if (!pState.isReady) {
+            cell.className = `bingo-cell is-editing ${val.trim() ? 'has-text' : ''}`;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'cell-input';
+            input.placeholder = `ช่อง ${i + 1}`;
+            input.maxLength = 24;
+            input.value = val;
+            input.setAttribute('aria-label', `ช่องที่ ${i + 1}`);
+
+            input.addEventListener('input', (e) => {
+              pState.names[i] = e.target.value;
+              cell.classList.toggle('has-text', e.target.value.trim().length > 0);
+              updatePlayerReadyStatus();
+            });
+
+            cell.appendChild(input);
+          } else {
+            const isMarked = pState.marked[i];
+            const isWinCell = winCellSet.has(i);
+            cell.className = `bingo-cell clickable ${isMarked ? 'is-marked' : ''} ${isWinCell ? 'is-bingo-cell' : ''}`;
+            const span = document.createElement('span');
+            span.className = 'cell-name';
+            span.textContent = val.trim() || `ช่อง ${i + 1}`;
+            cell.appendChild(span);
+
+            cell.addEventListener('click', () => {
+              pState.marked[i] = !pState.marked[i];
+              renderPlayerMode();
+            });
+          }
+
+          pBoardGrid.appendChild(cell);
+        }
+
+        renderBingoSvgLines(pBingoSvg, pState.bingoLines, '#F59E0B');
+      }
+
+      pReadyBtn.addEventListener('click', () => {
+        const allFilled = pState.names.every((n) => n.trim().length > 0);
+        if (!allFilled) return;
+        pState.isReady = true;
+        renderPlayerMode();
+      });
+
+      pNotReadyBtn.addEventListener('click', () => {
+        pState.isReady = false;
+        renderPlayerMode();
+      });
+
+      pRestartBtn.addEventListener('click', () => {
+        pRestartModal.classList.add('open');
+      });
+
+      pCancelRestartBtn.addEventListener('click', () => {
+        pRestartModal.classList.remove('open');
+      });
+
+      pRestartModal.addEventListener('click', (e) => {
+        if (e.target === pRestartModal) pRestartModal.classList.remove('open');
+      });
+
+      pClearAllBtn.addEventListener('click', () => {
+        pState.names = Array(25).fill('');
+        pState.marked = Array(25).fill(false);
+        pState.isReady = false;
+        pState.bingoLines = [];
+        pRestartModal.classList.remove('open');
+        renderPlayerMode();
+      });
+
+      pShuffleBtn.addEventListener('click', () => {
+        pState.names = shuffle(pState.names);
+        pState.marked = Array(25).fill(false);
+        pState.bingoLines = [];
+        pRestartModal.classList.remove('open');
+        renderPlayerMode();
+      });
+
+      document.getElementById('enterPlayerModeBtn').addEventListener('click', () => {
+        renderPlayerMode();
+        showView('player');
+      });
+
+      // Boot
+      showView('home');
+    })();
+  </script>
+</body>
+</html>
