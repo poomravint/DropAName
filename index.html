@@ -508,6 +508,125 @@
     }
 
     .hidden { display: none !important; }
+    /* ===== Light Blue Theme ===== */
+:root {
+  --bg: #f3faff;
+  --surface: #ffffff;
+  --surface-alt: #eaf5ff;
+  --border: #d5e9f7;
+  --border-strong: #accfe6;
+  --ink: #19364d;
+  --muted: #526f85;
+
+  /* ใช้สีน้ำเงินเข้มพอให้ข้อความสีขาวอ่านง่าย */
+  --primary: #1876bb;
+  --primary-hover: #125f99;
+  --primary-soft: #e8f5ff;
+
+  --shadow:
+    0 14px 36px rgba(36, 104, 151, 0.09),
+    0 2px 8px rgba(36, 104, 151, 0.04);
+  --shadow-sm: 0 4px 12px rgba(36, 104, 151, 0.09);
+}
+
+html,
+body {
+  background:
+    radial-gradient(
+      ellipse at 8% 5%,
+      rgba(125, 211, 252, 0.22),
+      transparent 28rem
+    ),
+    radial-gradient(
+      ellipse at 94% 28%,
+      rgba(186, 230, 253, 0.28),
+      transparent 25rem
+    ),
+    var(--bg);
+}
+
+.app-header {
+  background: rgba(243, 250, 255, 0.88);
+  border-bottom-color: var(--border);
+}
+
+.brand-logo {
+  background: linear-gradient(145deg, #2385c6, #12649f);
+  box-shadow: 0 8px 18px rgba(24, 118, 187, 0.22);
+}
+
+.card {
+  border-color: var(--border);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2385c6, #12649f);
+  box-shadow: 0 7px 16px rgba(24, 118, 187, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1876bb, #10578b);
+  box-shadow: 0 9px 20px rgba(24, 118, 187, 0.26);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+
+.pill-primary {
+  background: var(--primary-soft);
+  color: #155780;
+  border-color: #b8dff5;
+}
+
+.mode-card::before {
+  background: rgba(125, 211, 252, 0.2);
+}
+
+.mode-card:hover {
+  border-color: #8bc8ed;
+  box-shadow: 0 18px 38px rgba(36, 104, 151, 0.13);
+}
+
+.mode-icon {
+  background: var(--primary-soft);
+}
+
+.bingo-cell {
+  box-shadow: 0 2px 5px rgba(36, 104, 151, 0.04);
+}
+
+.bingo-cell.clickable:hover {
+  background: #edf8ff;
+  border-color: var(--primary);
+  box-shadow: 0 5px 12px rgba(24, 118, 187, 0.12);
+}
+
+/* คงสีสถานะไว้ แม้นำเมาส์ไปชี้ */
+.bingo-cell.is-marked,
+.bingo-cell.is-marked.clickable:hover {
+  background: linear-gradient(145deg, #fff2f5, #ffe5eb);
+  border-color: var(--mark);
+}
+
+.bingo-cell.is-bingo-cell {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.draw-display {
+  background: linear-gradient(160deg, #eaf6ff, #f8fcff);
+  border-color: #c5e4f7;
+}
+
+.drawn-number-badge {
+  background: linear-gradient(145deg, #2385c6, #12649f);
+  box-shadow: 0 10px 22px rgba(24, 118, 187, 0.23);
+}
+
+.modal-panel {
+  box-shadow: 0 24px 70px rgba(25, 54, 77, 0.2);
+}
   </style>
 </head>
 <body>
