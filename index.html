@@ -628,6 +628,47 @@ body {
   box-shadow: 0 24px 70px rgba(25, 54, 77, 0.2);
 }
   </style>
+<style id="party-theme">
+  /* ธีมปาร์ตี้สติกเกอร์: ลบบล็อกนี้ออกเพื่อกลับไปสไตล์เดิม */
+  :root {
+    --bg: #FFF4D6; --surface-alt: #FFF0F4; --border: #2B2140; --border-strong: #2B2140;
+    --ink: #2B2140; --muted: #5F5573; --primary: #d49266; --primary-hover: #b56524;
+    --primary-soft: #EEE8FF; --radius: 22px; --radius-sm: 14px;
+  }
+  html { background: var(--bg); }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle, rgba(225,29,72,.22) 4px, transparent 5px),
+      radial-gradient(circle, rgba(8,145,178,.22) 5px, transparent 6px),
+      radial-gradient(circle, rgba(245,158,11,.30) 3px, transparent 4px);
+    background-size: 130px 130px, 170px 170px, 90px 90px;
+    background-position: 10px 20px, 70px 90px, 40px 60px;
+  }
+  .app-header { background: #fff; border-bottom: 3px solid var(--ink); }
+  .brand-logo { background: #E11D48; border: 3px solid var(--ink); border-radius: 50%; transform: rotate(-10deg); }
+  .brand-title { font-size: 1.5rem; font-weight: 900; }
+  .card { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+  .home-hero { background: var(--primary); color: #fff; }
+  .home-hero h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+  .home-hero p { color: #fff; }
+  .mode-card::before { height: 10px; }
+  .mode-icon { border: 3px solid var(--ink); border-radius: 50%; transform: rotate(-8deg); }
+
+  .btn { border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .btn:focus-visible { outline: 3px solid #0891B2; outline-offset: 3px; }
+  .pill { border: 2px solid var(--ink); }
+
+  .bingo-cell { border-width: 2px; border-radius: 12px; }
+  .bingo-cell:not(.is-marked):not(.is-bingo-cell):not(.is-editing) { background: #fff; }
+  .drawn-number-badge { border: 4px solid var(--ink); box-shadow: 0 0 0 6px #FFD447; }
+  .draw-display { border: 3px dashed var(--ink); background: #fff; }
+  .drawn-question-text { font-size: 1.3rem; font-weight: 800; }
+  .modal-panel { border: 3px solid var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
 
@@ -636,7 +677,6 @@ body {
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">D</div>
         <div>
-          <h1 class="brand-title"DropAName</h1>
             <h1 class="brand-title" aria-label="Drop A Name">
             <span style="color:#E11D48;">D</span><span style="color:#EA580C;">r</span><span style="color:#D97706;">o</span><span style="color:#65A30D;">p</span>
             <span style="color:#059669;">A</span>
